@@ -1,0 +1,26 @@
+﻿# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+server/.env
+client/.env
+
+# Build output
+dist/
+client/dist/
+
+# Local uploads (runtime)
+# server/uploads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+
+# Raw source image dumps (copied into app assets)
+/images/
+/WhatsApp Image *.jpeg
+
