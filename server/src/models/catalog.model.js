@@ -42,6 +42,7 @@ const gemstoneSchema = new Schema({
   slug: { type: String, required: true, unique: true, lowercase: true },
   type: { type: String, enum: ['natural', 'lab-grown', 'synthetic'], default: 'natural' },
   color: String,
+  colorHex: String,
   birthMonth: String,
   image: String,
   pricePerCaratMinor: { type: Number, default: 0 },

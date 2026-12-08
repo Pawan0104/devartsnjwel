@@ -23,12 +23,12 @@ const categories = [
 ];
 
 const gemstones = [
-  { name: 'Diamond', color: 'Colourless', birthMonth: 'April', pricePerCaratMinor: 18000000, priceAdjustmentMinor: 0, type: 'natural' },
-  { name: 'Emerald', color: 'Green', birthMonth: 'May', pricePerCaratMinor: 4200000, priceAdjustmentMinor: 600000, type: 'natural' },
-  { name: 'Ruby', color: 'Red', birthMonth: 'July', pricePerCaratMinor: 5600000, priceAdjustmentMinor: 800000, type: 'natural' },
-  { name: 'Sapphire', color: 'Blue', birthMonth: 'September', pricePerCaratMinor: 3800000, priceAdjustmentMinor: 500000, type: 'natural' },
-  { name: 'Amethyst', color: 'Purple', birthMonth: 'February', pricePerCaratMinor: 800000, priceAdjustmentMinor: 150000, type: 'natural' },
-  { name: 'Lab-Grown Diamond', color: 'Colourless', birthMonth: 'April', pricePerCaratMinor: 4200000, priceAdjustmentMinor: 0, type: 'lab-grown' },
+  { name: 'Diamond', color: 'Colourless', colorHex: '#E7E7E2', birthMonth: 'April', pricePerCaratMinor: 18000000, priceAdjustmentMinor: 0, type: 'natural' },
+  { name: 'Emerald', color: 'Green', colorHex: '#1F7A5A', birthMonth: 'May', pricePerCaratMinor: 4200000, priceAdjustmentMinor: 600000, type: 'natural' },
+  { name: 'Ruby', color: 'Red', colorHex: '#B11E3A', birthMonth: 'July', pricePerCaratMinor: 5600000, priceAdjustmentMinor: 800000, type: 'natural' },
+  { name: 'Sapphire', color: 'Blue', colorHex: '#1F4FA3', birthMonth: 'September', pricePerCaratMinor: 3800000, priceAdjustmentMinor: 500000, type: 'natural' },
+  { name: 'Amethyst', color: 'Purple', colorHex: '#7A4FA3', birthMonth: 'February', pricePerCaratMinor: 800000, priceAdjustmentMinor: 150000, type: 'natural' },
+  { name: 'Lab-Grown Diamond', color: 'Colourless', colorHex: '#DDE6EE', birthMonth: 'April', pricePerCaratMinor: 4200000, priceAdjustmentMinor: 0, type: 'lab-grown' },
 ];
 
 const metals = [
