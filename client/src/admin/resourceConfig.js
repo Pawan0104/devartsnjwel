@@ -129,7 +129,7 @@ export const resourceFields = {
   metals: [
     { key: 'name', label: 'Name', type: 'text', required: true, width: 'half' },
     { key: 'slug', label: 'Slug', type: 'text', help: 'Leave blank on create to auto-generate from the name.', width: 'half' },
-    { key: 'colorHex', label: 'Colour hex', type: 'text', help: 'e.g. #D8BD8A', width: 'half' },
+    { key: 'colorHex', label: 'Colour (hex)', type: 'color', help: 'Pick a colour or enter a hex value like #D8BD8A.', width: 'half' },
     { key: 'priceAdjustmentMinor', label: 'Price adjustment', type: 'number', help: 'integer paise', width: 'half' },
     { key: 'isActive', label: 'Active', type: 'boolean', width: 'half' },
   ],

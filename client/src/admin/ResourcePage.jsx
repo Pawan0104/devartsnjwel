@@ -234,6 +234,30 @@ function ResourceField({
     );
   }
 
+  if (field.type === 'color') {
+    const hex = typeof value === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value.trim()) ? value.trim() : '#D8BD8A';
+    return (
+      <Field label={field.label} required={field.required} hint={field.help} error={error}>
+        <div className="flex items-center gap-3">
+          <input
+            id={inputId}
+            type="color"
+            value={hex}
+            onChange={(event) => onChange(event.target.value)}
+            className="h-11 w-14 cursor-pointer border border-line bg-white p-1"
+            aria-label={`${field.label} picker`}
+          />
+          <Input
+            value={value ?? ''}
+            onChange={(event) => onChange(event.target.value)}
+            placeholder="#D8BD8A"
+            className="font-mono"
+          />
+        </div>
+      </Field>
+    );
+  }
+
   if (field.type === 'date') {
     return (
       <Field label={field.label} required={field.required} hint={field.help} error={error}>
