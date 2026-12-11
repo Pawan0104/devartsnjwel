@@ -65,10 +65,49 @@ function MegaMenu({ item }) {
   );
 }
 
+function StonesMenu({ gemstones }) {
+  return (
+    <div className="absolute inset-x-0 top-full z-50 border-t border-line bg-white shadow-float">
+      <div className="container-aurelia grid gap-10 py-10 lg:grid-cols-[minmax(0,280px)_1fr]">
+        <div className="min-w-0 lg:border-r lg:border-line lg:pr-10">
+          <p className="eyebrow mb-4">Explore Stones</p>
+          <h3 className="text-2xl leading-tight text-ink">Find the stone that speaks to you.</h3>
+          <p className="mt-3 text-sm leading-7 text-muted">From timeless diamonds to vivid coloured gems, discover pieces by the stone at their heart.</p>
+          <Link to="/shop" className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] text-gold-dark transition-all hover:gap-3">
+            Shop all jewellery <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="grid min-w-0 grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
+          {(gemstones || []).map((gem) => (
+            <Link key={gem._id || gem.slug} to={`/shop?gemstone=${encodeURIComponent(gem.slug)}`} className="group block">
+              <div className="aspect-square overflow-hidden bg-ivory">
+                {gem.image ? (
+                  <img src={gem.image} alt={gem.name} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                ) : (
+                  <div className="grid h-full place-items-center" style={{ backgroundColor: gem.colorHex || '#E8DCC7' }}>
+                    <span className="h-10 w-10 rounded-full border border-white/50 bg-white/20" />
+                  </div>
+                )}
+              </div>
+              <div className="mt-3 flex items-center gap-2">
+                <span className="h-3 w-3 shrink-0 rounded-full border border-line" style={{ backgroundColor: gem.colorHex || gem.color || '#D8BD8A' }} />
+                <span className="font-display text-lg leading-tight group-hover:text-gold-dark">{gem.name}</span>
+              </div>
+              <p className="mt-1 pl-5 text-[11px] text-muted">{gem.birthMonth ? `${gem.birthMonth} birthstone` : (gem.type || 'Fine stone')}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function DesktopNav({ nav }) {
   const items = nav?.menu || [];
+  const gemstones = nav?.gemstones || [];
   const [activeId, setActiveId] = useState(null);
   const activeItem = items.find((item) => item._id === activeId && item.children?.length);
+  const stonesOpen = activeId === 'stones';
   const activate = (item) => setActiveId(item.children?.length ? item._id : null);
 
   return (
@@ -91,9 +130,21 @@ function DesktopNav({ nav }) {
             </NavLink>
           </div>
         ))}
+        <div className="py-7" onMouseEnter={() => setActiveId('stones')}>
+          <button
+            type="button"
+            onFocus={() => setActiveId('stones')}
+            aria-haspopup="true"
+            aria-expanded={stonesOpen}
+            className={cx('flex items-center gap-1 text-[12px] font-medium uppercase tracking-[0.12em] transition hover:text-gold-dark', stonesOpen && 'text-gold-dark')}
+          >
+            Stones <ChevronDown className={cx('h-3 w-3 transition-transform', stonesOpen && 'rotate-180')} />
+          </button>
+        </div>
         <NavLink to="/shop" onFocus={() => setActiveId(null)} className="text-[12px] font-medium uppercase tracking-[0.12em] transition hover:text-gold-dark">All Jewellery</NavLink>
       </nav>
       {activeItem && <MegaMenu item={activeItem} />}
+      {stonesOpen && gemstones.length > 0 && <StonesMenu gemstones={gemstones} />}
     </div>
   );
 }
@@ -217,6 +268,7 @@ function CartDrawer() {
 
 function MobileMenu({ nav, open, onClose }) {
   const [expanded, setExpanded] = useState(null);
+  const gemstones = nav?.gemstones || [];
   return (
     <Drawer open={open} onClose={onClose} title="Menu" side="left">
       <nav className="divide-y divide-line" aria-label="Mobile navigation">
@@ -240,6 +292,24 @@ function MobileMenu({ nav, open, onClose }) {
             )}
           </div>
         ))}
+        <div className="py-1">
+          <div className="flex items-center justify-between">
+            <Link to="/shop" onClick={onClose} className="min-w-0 break-words py-4 font-display text-xl">Stones</Link>
+            <button onClick={() => setExpanded(expanded === 'stones' ? null : 'stones')} aria-label="Expand Stones" className="p-3"><ChevronDown className={cx('h-4 w-4 transition-transform', expanded === 'stones' && 'rotate-180')} /></button>
+          </div>
+          {expanded === 'stones' && (
+            <div className="grid grid-cols-2 gap-3 pb-5 pl-2">
+              {gemstones.map((gem) => (
+                <Link key={gem._id || gem.slug} to={`/shop?gemstone=${encodeURIComponent(gem.slug)}`} onClick={onClose} className="flex items-center gap-3 text-sm text-muted hover:text-gold-dark">
+                  <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-line bg-ivory">
+                    {gem.image ? <img src={gem.image} alt="" className="h-full w-full object-cover" loading="lazy" /> : <span className="block h-full w-full" style={{ backgroundColor: gem.colorHex || '#D8BD8A' }} />}
+                  </span>
+                  <span>{gem.name}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
         <Link to="/shop" onClick={onClose} className="block py-4 font-display text-xl">All Jewellery</Link>
         <div className="flex gap-6 pt-6 text-xs uppercase tracking-[0.14em]">
           <Link to="/about" onClick={onClose}>Our Story</Link>

@@ -252,7 +252,7 @@ export default function Home() {
               <div className="grid grid-cols-3 gap-3">
                 {['/uploads/aurelia/products/chitrkari-01.jpeg','/uploads/aurelia/products/chitrkari-08.jpeg','/uploads/aurelia/products/chitrkari-13.jpeg'].map((src, i) => (
                   <div key={src} className={cx('overflow-hidden bg-white/5', i === 1 ? 'aspect-[3/5]' : 'aspect-[3/4] mt-8')}>
-                    <img src={src} alt="Chitrkari artwork" loading="lazy" className="h-full w-full object-cover opacity-90 transition duration-700 hover:scale-105 hover:opacity-100" />
+                    <img src={src} alt="Art Work by Devartsnjewels" loading="lazy" className="h-full w-full object-cover opacity-90 transition duration-700 hover:scale-105 hover:opacity-100" />
                   </div>
                 ))}
               </div>
@@ -261,7 +261,7 @@ export default function Home() {
         </div>
       </section>
 
-      <ProductRow eyebrow="The Chitrkari edit" title="Hand-painted by our artists" description="Original artworks rooted in tradition, made to be treasured." products={chitrkari} loading={loadingProducts} linkTo="/collection/chitrkari" />
+      <ProductRow eyebrow="The Art Work edit" title="Hand-painted by our artists" description="Original artworks rooted in tradition, made to be treasured." products={chitrkari} loading={loadingProducts} linkTo="/collection/chitrkari" />
 
       <section className="container-aurelia py-16 sm:py-24">
         <Reveal><SectionHeading eyebrow="Born of colour" title="Shop by gemstone" description="Each stone has a character of its own — discover the one that speaks to you." /></Reveal>
