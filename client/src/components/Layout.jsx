@@ -106,7 +106,10 @@ function DesktopNav({ nav }) {
   const items = nav?.menu || [];
   const gemstones = nav?.gemstones || [];
   const [activeId, setActiveId] = useState(null);
-  const activeItem = items.find((item) => item._id === activeId && item.children?.length);
+  const artWork = items.find((item) => item.slug === 'chitrkari');
+  const rest = items.filter((item) => item.slug !== 'chitrkari').slice(0, 6);
+  const ordered = [...(artWork ? [artWork] : []), ...rest];
+  const activeItem = ordered.find((item) => item._id === activeId && item.children?.length);
   const stonesOpen = activeId === 'stones';
   const activate = (item) => setActiveId(item.children?.length ? item._id : null);
 
@@ -117,7 +120,18 @@ function DesktopNav({ nav }) {
       onKeyDown={(e) => { if (e.key === 'Escape') setActiveId(null); }}
     >
       <nav className="hidden items-center justify-center gap-7 xl:flex" aria-label="Main navigation">
-        {items.slice(0, 7).map((item) => (
+        <div className="py-7" onMouseEnter={() => setActiveId('stones')}>
+          <button
+            type="button"
+            onFocus={() => setActiveId('stones')}
+            aria-haspopup="true"
+            aria-expanded={stonesOpen}
+            className={cx('flex items-center gap-1 text-[12px] font-medium uppercase tracking-[0.12em] transition hover:text-gold-dark', stonesOpen && 'text-gold-dark')}
+          >
+            Stones <ChevronDown className={cx('h-3 w-3 transition-transform', stonesOpen && 'rotate-180')} />
+          </button>
+        </div>
+        {ordered.map((item) => (
           <div key={item._id} className="py-7" onMouseEnter={() => activate(item)}>
             <NavLink
               to={`/c/${item.slug}`}
@@ -130,17 +144,6 @@ function DesktopNav({ nav }) {
             </NavLink>
           </div>
         ))}
-        <div className="py-7" onMouseEnter={() => setActiveId('stones')}>
-          <button
-            type="button"
-            onFocus={() => setActiveId('stones')}
-            aria-haspopup="true"
-            aria-expanded={stonesOpen}
-            className={cx('flex items-center gap-1 text-[12px] font-medium uppercase tracking-[0.12em] transition hover:text-gold-dark', stonesOpen && 'text-gold-dark')}
-          >
-            Stones <ChevronDown className={cx('h-3 w-3 transition-transform', stonesOpen && 'rotate-180')} />
-          </button>
-        </div>
         <NavLink to="/shop" onFocus={() => setActiveId(null)} className="text-[12px] font-medium uppercase tracking-[0.12em] transition hover:text-gold-dark">All Jewellery</NavLink>
       </nav>
       {activeItem && <MegaMenu item={activeItem} />}
@@ -269,10 +272,32 @@ function CartDrawer() {
 function MobileMenu({ nav, open, onClose }) {
   const [expanded, setExpanded] = useState(null);
   const gemstones = nav?.gemstones || [];
+  const items = nav?.menu || [];
+  const artWork = items.find((item) => item.slug === 'chitrkari');
+  const rest = items.filter((item) => item.slug !== 'chitrkari');
+  const ordered = [...(artWork ? [artWork] : []), ...rest];
   return (
     <Drawer open={open} onClose={onClose} title="Menu" side="left">
       <nav className="divide-y divide-line" aria-label="Mobile navigation">
-        {(nav?.menu || []).map((item) => (
+        <div className="py-1">
+          <div className="flex items-center justify-between">
+            <Link to="/shop" onClick={onClose} className="min-w-0 break-words py-4 font-display text-xl">Stones</Link>
+            <button onClick={() => setExpanded(expanded === 'stones' ? null : 'stones')} aria-label="Expand Stones" className="p-3"><ChevronDown className={cx('h-4 w-4 transition-transform', expanded === 'stones' && 'rotate-180')} /></button>
+          </div>
+          {expanded === 'stones' && (
+            <div className="grid grid-cols-2 gap-3 pb-5 pl-2">
+              {gemstones.map((gem) => (
+                <Link key={gem._id || gem.slug} to={`/shop?gemstone=${encodeURIComponent(gem.slug)}`} onClick={onClose} className="flex items-center gap-3 text-sm text-muted hover:text-gold-dark">
+                  <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-line bg-ivory">
+                    {gem.image ? <img src={gem.image} alt="" className="h-full w-full object-cover" loading="lazy" /> : <span className="block h-full w-full" style={{ backgroundColor: gem.colorHex || '#D8BD8A' }} />}
+                  </span>
+                  <span>{gem.name}</span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+        {ordered.map((item) => (
           <div key={item._id} className="py-1">
             <div className="flex items-center justify-between">
               <Link to={`/c/${item.slug}`} onClick={onClose} className="min-w-0 break-words py-4 font-display text-xl">{item.name}</Link>
@@ -292,24 +317,6 @@ function MobileMenu({ nav, open, onClose }) {
             )}
           </div>
         ))}
-        <div className="py-1">
-          <div className="flex items-center justify-between">
-            <Link to="/shop" onClick={onClose} className="min-w-0 break-words py-4 font-display text-xl">Stones</Link>
-            <button onClick={() => setExpanded(expanded === 'stones' ? null : 'stones')} aria-label="Expand Stones" className="p-3"><ChevronDown className={cx('h-4 w-4 transition-transform', expanded === 'stones' && 'rotate-180')} /></button>
-          </div>
-          {expanded === 'stones' && (
-            <div className="grid grid-cols-2 gap-3 pb-5 pl-2">
-              {gemstones.map((gem) => (
-                <Link key={gem._id || gem.slug} to={`/shop?gemstone=${encodeURIComponent(gem.slug)}`} onClick={onClose} className="flex items-center gap-3 text-sm text-muted hover:text-gold-dark">
-                  <span className="h-8 w-8 shrink-0 overflow-hidden rounded-full border border-line bg-ivory">
-                    {gem.image ? <img src={gem.image} alt="" className="h-full w-full object-cover" loading="lazy" /> : <span className="block h-full w-full" style={{ backgroundColor: gem.colorHex || '#D8BD8A' }} />}
-                  </span>
-                  <span>{gem.name}</span>
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
         <Link to="/shop" onClick={onClose} className="block py-4 font-display text-xl">All Jewellery</Link>
         <div className="flex gap-6 pt-6 text-xs uppercase tracking-[0.14em]">
           <Link to="/about" onClick={onClose}>Our Story</Link>
